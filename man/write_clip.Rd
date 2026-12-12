@@ -52,6 +52,12 @@ Invisibly returns the original object
 \description{
 Write a character vector to the system clipboard
 }
+\details{
+Convert list columns before writing a data frame as a table.
+If a list column contains one character value per row, use \code{vapply()}
+to create a character vector. For nested or multi-value cells, decide how
+to represent each cell as a single value before writing.
+}
 \note{
 On X11 systems, \code{\link[=write_clip]{write_clip()}} will cause either xclip (preferred) or
 xsel to be called. Be aware that, by design, these processes will fork into
@@ -84,6 +90,11 @@ write_clip(multiline, breaks = ",")
 # write,to,clipboard
 
 tbl <- data.frame(a=c(1,2,3), b=c(4,5,6))
+write_clip(tbl)
+
+tbl <- data.frame(event = c("Intro", "Topic A"))
+tbl$day <- list("Sun 5", "Sun 12")
+tbl$day <- vapply(tbl$day, identity, character(1))
 write_clip(tbl)
 }
 
