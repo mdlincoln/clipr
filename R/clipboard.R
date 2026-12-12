@@ -70,6 +70,11 @@ read_clip <- function(allow_non_interactive = Sys.getenv("CLIPR_ALLOW", interact
 #'   other than `c("1", "2", "3"...)`. Override these defaults by passing
 #'   arguments here.
 #'
+#' @details Convert list columns before writing a data frame as a table.
+#'   If a list column contains one character value per row, use `vapply()`
+#'   to create a character vector. For nested or multi-value cells, decide how
+#'   to represent each cell as a single value before writing.
+#'
 #' @note On X11 systems, [write_clip()] will cause either xclip (preferred) or
 #'   xsel to be called. Be aware that, by design, these processes will fork into
 #'   the background. They will run until the next paste event, when they will
@@ -104,6 +109,11 @@ read_clip <- function(allow_non_interactive = Sys.getenv("CLIPR_ALLOW", interact
 #' # write,to,clipboard
 #'
 #' tbl <- data.frame(a=c(1,2,3), b=c(4,5,6))
+#' write_clip(tbl)
+#'
+#' tbl <- data.frame(event = c("Intro", "Topic A"))
+#' tbl$day <- list("Sun 5", "Sun 12")
+#' tbl$day <- vapply(tbl$day, identity, character(1))
 #' write_clip(tbl)
 #' }
 #'
